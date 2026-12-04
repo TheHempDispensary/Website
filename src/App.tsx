@@ -15,7 +15,7 @@ declare global {
 const CLOVER_PAKMS_KEY = "ffacf4a65f1681720f6882f75d2824b9";
 const CLOVER_MERCHANT_ID = "0AJ4FF0G1YFM1";
 
-const VALID_CATEGORY_SLUGS = new Set(["flower", "edibles", "concentrates", "vapor", "topicals", "tinctures", "apparel", "accessories", "packaging", "moonrocks", "pets", "gift-cards"]);
+const VALID_CATEGORY_SLUGS = new Set(["flower", "edibles", "concentrates", "vapor", "topicals", "tinctures", "apparel", "accessories", "moonrocks", "pets", "gift-cards"]);
 
 function categorySlug(cat: string): string {
   return cat.toLowerCase().replace(/\s+/g, "-");
@@ -755,7 +755,7 @@ function StickyTopBar({ sale }: { sale?: ActiveSaleData | null }) {
 /* ======================== HEADER (Light Theme) ======================== */
 function Header({ cartCount, onSearch, onCartOpen, fulfillment, onFulfillmentClick }: { cartCount: number; onSearch: () => void; onCartOpen: () => void; fulfillment: FulfillmentType | null; onFulfillmentClick: () => void }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const categories = ["FLOWER", "EDIBLES", "CONCENTRATES", "VAPOR", "TOPICALS", "TINCTURES", "APPAREL", "ACCESSORIES", "PACKAGING", "MOONROCKS", "PETS", "GIFT CARDS"];
+  const categories = ["FLOWER", "EDIBLES", "CONCENTRATES", "VAPOR", "TOPICALS", "TINCTURES", "APPAREL", "ACCESSORIES", "MOONROCKS", "PETS", "GIFT CARDS"];
 
   return (
     <>
@@ -1021,7 +1021,7 @@ function TrustStrip() {
 /* ======================== SHOP BY CATEGORY ======================== */
 function ShopByCategory({ productsByCategory, fulfillment }: { categories: string[]; productsByCategory: Record<string, Product[]>; fulfillment?: FulfillmentType | null }) {
   const stockFor = (p: Product) => fulfillment ? getStockForFulfillment(p, fulfillment) : p.stock;
-  const displayCats = ["Flower", "Edibles", "Concentrates", "Vapor", "Topicals", "Tinctures", "Apparel", "Accessories", "Packaging", "MoonRocks", "Pets", "Gift Cards"].filter(c => {
+  const displayCats = ["Flower", "Edibles", "Concentrates", "Vapor", "Topicals", "Tinctures", "Apparel", "Accessories", "MoonRocks", "Pets", "Gift Cards"].filter(c => {
     const prods = productsByCategory[c] || [];
     return prods.some(p => stockFor(p) > 0);
   });
@@ -2992,7 +2992,6 @@ function SiteFooter() {
               <a href="/products/tinctures" onClick={(e) => { e.preventDefault(); navigate("/products/tinctures"); }} className="block text-[#FFFFFF]/70 hover:text-[#B3D335] text-sm transition-colors">Tinctures</a>
               <a href="/products/accessories" onClick={(e) => { e.preventDefault(); navigate("/products/accessories"); }} className="block text-[#FFFFFF]/70 hover:text-[#B3D335] text-sm transition-colors">Accessories</a>
               <a href="/products/apparel" onClick={(e) => { e.preventDefault(); navigate("/products/apparel"); }} className="block text-[#FFFFFF]/70 hover:text-[#B3D335] text-sm transition-colors">Apparel</a>
-              <a href="/products/packaging" onClick={(e) => { e.preventDefault(); navigate("/products/packaging"); }} className="block text-[#FFFFFF]/70 hover:text-[#B3D335] text-sm transition-colors">Packaging</a>
               <a href="/products/online-exclusive" onClick={(e) => { e.preventDefault(); navigate("/products/online-exclusive"); }} className="block text-[#FFFFFF]/70 hover:text-[#B3D335] text-sm transition-colors">Online Exclusives</a>
             </div>
           </div>
@@ -5494,7 +5493,6 @@ const PAGE_META: Record<string, { title: string; description: string }> = {
   "/products/tinctures": { title: "Hemp Tinctures \u2013 CBD, CBG & CBN Oils | The Hemp Dispensary", description: "CBD, CBG, CBN and full spectrum hemp tinctures. Sublingual oils that may support relaxation, focus and your daily routine. Lab-tested, fast pickup or shipping." },
   "/products/apparel": { title: "Hemp Dispensary Apparel | The Hemp Dispensary", description: "Official Hemp Dispensary apparel \u2014 hoodies, tees, and gear. Rep your favorite hemp store." },
   "/products/accessories": { title: "Smoking Accessories \u2013 Pipes, Grinders & More | The Hemp Dispensary", description: "Hemp accessories including glass pipes, rolling papers, grinders, storage, and butane. Everything you need in one stop." },
-  "/products/packaging": { title: "Packaging Supplies | The Hemp Dispensary", description: "Wholesale packaging supplies \u2014 containers, bags, jars, and more from top manufacturers like Chubby Gorilla. Available at The Hemp Dispensary." },
   "/products/pets": { title: "CBD Pet Products | The Hemp Dispensary", description: "CBD pet tinctures and treats for dogs and cats. Lab-tested, vet-friendly hemp products at The Hemp Dispensary." },
   "/loyalty": { title: "Hemp Rewards \u2013 Loyalty Program | The Hemp Dispensary", description: "Hemp Rewards \u2014 earn points on every purchase and redeem for discounts. Join the loyalty program at The Hemp Dispensary." },
   "/about": { title: "About Us - Florida Hemp Survivors Since 2019", description: "Founded by two Spring Hill locals. Survived the 2024 FDACS reversal. Two Spring Hill stores still standing." },
